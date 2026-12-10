@@ -35,7 +35,7 @@ The purpose of PharmaSync is to improve pharmacy inventory and sales management 
 
 **Database:** H2 Database, PostgreSQL
 
-**Security: **Spring Security
+**Security:** Spring Security
 
 **API Documentation:** Springdoc OpenAPI
 
