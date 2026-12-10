@@ -23,23 +23,21 @@ The purpose of PharmaSync is to improve pharmacy inventory and sales management 
 
 ## Technologies Used ##
 
-Programming Language: Java 21
+**Programming Language:** Java 21
 
-Framework: Spring Boot 4.0
+**Framework:** Spring Boot 4.0
 
-Build Tool: Apache Maven
+**Build Tool:** Apache Maven
 
-Frontend: HTML, CSS, Thymeleaf, Spring MVC
+**Frontend:**  HTML, CSS, Thymeleaf, Spring MVC
 
-Backend: Spring Boot REST APIs
+**Backend:** Spring Boot REST APIs
 
-Database: H2 Database, PostgreSQL
+**Database:** H2 Database, PostgreSQL
 
-Security: Spring Security
+**Security: **Spring Security
 
-API Documentation: Springdoc OpenAPI
-
-Testing: JUnit 5, Spring Boot Test, ArchUnit
+**API Documentation:** Springdoc OpenAPI
 
 
 ## Features ##
@@ -76,12 +74,16 @@ Head Office: Manages centralized catalogue data, branch synchronization, and con
 
 ## Project Structure ##
 
+plan.md
 PharmaSync/
 ├── shared-domain/
 ├── head-office/
 ├── branch-pos/
 ├── pom.xml
 └── README.md
+|__error.md
+|__memory.md
+|__agent.md
 
 ## Future Improvements ##
 
