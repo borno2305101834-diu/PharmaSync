@@ -1,6 +1,17 @@
-# PharmaSync — Spring Boot Multi-Module Project
+# PharmaSync : Offline-First Inventory and Point of Sale for Pharmacy Chains
 
-Multi-module Maven project (`shared-domain`, `head-office`, `branch-pos`) built with **Java 21** and **Spring Boot 4.0**.
+## Information ##
+Student Name: Umme Ammar Jannati Borno
+
+Student ID: 0242310005101834
+
+Category:  Spring Boot Multi-Module Project
+
+Course Code: CSE444
+
+Course Title:Software Architecture and Design Patterns
+
+Section: 64_K
 
 ## Option A: Run Directly on Laptop (No Docker / No PostgreSQL Needed)
 Requirements installed on your laptop:
