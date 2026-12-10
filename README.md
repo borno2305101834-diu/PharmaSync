@@ -13,28 +13,84 @@ Course Title:Software Architecture and Design Patterns
 
 Section: 64_K
 
-## Option A: Run Directly on Laptop (No Docker / No PostgreSQL Needed)
-Requirements installed on your laptop:
-- **JDK 21** (Eclipse Temurin or Oracle JDK 21)
-- **Maven 3.9+** (or **IntelliJ IDEA Community Edition**, which includes Maven)
+## Project Overview ##
 
-1. Open two terminals inside `pharmasync-springboot/`:
-   - **Terminal 1 (Head Office on port 8080, uses embedded H2 `dev` profile):**
-     ```bash
-     mvn -pl head-office spring-boot:run
-     ```
-   - **Terminal 2 (Branch POS on port 8081, uses embedded H2):**
-     ```bash
-     mvn -pl branch-pos spring-boot:run
-     ```
-2. Open the Branch POS counter in your browser: `http://localhost:8081/`
-3. Open Head Office Swagger / OpenAPI UI: `http://localhost:8080/swagger-ui.html`
-4. Run all JUnit 5 & ArchUnit architecture tests:
-   ```bash
-   mvn test
-   ```
+PharmaSync is an offline-first inventory management and Point of Sale (POS) system designed for pharmacy chains. It aims to support pharmacy branch operations during network interruptions while maintaining medicine batch tracking, expiry-aware stock allocation, and synchronization with a central Head Office.
 
-## Option B: Run Everything with One Command (Docker Compose + PostgreSQL)
-```bash
-docker compose up --build
-```
+## Purpose ##
+
+The purpose of PharmaSync is to improve pharmacy inventory and sales management through an offline-first architecture. It is designed to reduce dependency on continuous internet connectivity, manage medicine batches and expiry dates, and synchronize branch operations with the central Head Office.
+
+## Technologies Used ##
+
+Programming Language: Java 21
+
+Framework: Spring Boot 4.0
+
+Build Tool: Apache Maven
+
+Frontend: HTML, CSS, Thymeleaf, Spring MVC
+
+Backend: Spring Boot REST APIs
+
+Database: H2 Database, PostgreSQL
+
+Security: Spring Security
+
+API Documentation: Springdoc OpenAPI
+
+Testing: JUnit 5, Spring Boot Test, ArchUnit
+
+
+## Features ##
+
+Offline-First Branch POS: Supports local sales operations using branch-level storage.
+
+Medicine Catalogue Management: Manages medicine information, pack hierarchy, and prescription requirements.
+
+FEFO-Based Stock Allocation: Prioritizes medicine batches with earlier expiry dates.
+
+Batch and Expiry Tracking: Maintains batch-level stock and medicine status.
+
+Prescription Validation: Supports prescription verification for prescription-only medicines.
+
+Outbox-Based Synchronization: Stores branch operations locally for later synchronization.
+
+Duplicate Operation Detection: Uses operation IDs to prevent duplicate processing.
+
+Conflict Detection: Identifies selected synchronization conflicts.
+
+Recall Management: Supports medicine batch recall handling.
+
+Multi-Module Architecture: Separates shared domain logic, Branch POS, and Head Office services.
+
+## System Architecture ##
+
+PharmaSync follows a multi-module architecture consisting of three main modules:
+
+Shared Domain: Contains common business logic, domain models, strategies, and interfaces.
+
+Branch POS: Handles branch-level sales, local database operations, and synchronization.
+
+Head Office: Manages centralized catalogue data, branch synchronization, and conflict handling.
+
+## Project Structure ##
+
+PharmaSync/
+├── shared-domain/
+├── head-office/
+├── branch-pos/
+├── pom.xml
+└── README.md
+
+## Future Improvements ##
+
+Complete return, stock transfer, and stock-count workflows.
+
+Integrate physical barcode scanners and receipt printers.
+
+Improve synchronization monitoring and conflict resolution.
+
+Perform extended offline operation and performance testing.
+
+Enhance reporting and analytics features.
